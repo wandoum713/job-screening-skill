@@ -45,7 +45,7 @@ The skill never touches captchas and never bypasses login. It does not decide fo
 1. **Read the resume** — confirm targets, hard requirements, and exclusions; keywords are assigned per industry.
 2. **Verify authenticity** — only posts from the last 30 days. Judged by publish date plus HR activity (platform-specific rules): HR inactive for 30+ days means a fake or zombie post — excluded.
 3. **Hard-requirement filter** — degree, years of specific-industry experience, and level. A stated "X years of [specific industry] experience" is a hard gate; "preferred" is a gap to flag, not a blocker.
-4. **Match capabilities** — each JD requirement checked line by line against resume evidence; matches, gaps, and risks written out.
+4. **Match capabilities** — first normalize titles by duties: a title is only an entry point, so group synonyms by resume capability and count a hit as the same function only when its JD contains at least 3 of the function's core actions; then check each JD requirement line by line against resume evidence; matches, gaps, and risks written out.
 5. **Output the shortlist** — only passing jobs, each with match / gaps / risks, rest-day pattern, and a 1–2 sentence note on the employer's **real business direction** (inferred from its hiring page, recent new roles, and public business updates; "no clear signal" when there is none — never fabricated). Verdicts only: Apply / Watch / Skip.
 6. **Pre-apply check** — confirm the page is still live and HR is still active before applying.
 
@@ -63,6 +63,7 @@ Built for the **Chinese job market** — Liepin, BOSS Zhipin, and 51job — and 
 
 ### Version
 
+- **v1.1.2** — Title normalization by duties: the same work can carry different titles across platforms, and the same title can mean different work at different companies — so the skill now normalizes by the JD's core duty actions before judging (a hit counts as the same function only when its JD contains at least 3 of the function's core actions), deduplicates across platforms by company plus duty similarity, and reads the platform function field before the title on 51job and Zhilian. Includes four verified example groups (data analysis, brand PR, content operations, government relations) to copy the pattern from and replace with your own.
 - **v1.1.1** — Display name only. Content is identical to v1.1.0.
 - **v1.1.0** — Screening criteria split out of `SKILL.md` into `references/` (change the criteria in one file); added `slug` / `version` / `displayName`; triggers written into the description; MIT license added. Criteria content unchanged from v1.0.2.
 - **v1.0.2** — Every passing job gets a 1–2 sentence "real business direction" note, inferred from the hiring page, recent new roles, and public business updates; "no clear signal" when there is none — never fabricated.
@@ -116,7 +117,7 @@ npx skills add https://github.com/wandoum713/job-screening-skill
 1. **解读简历** — 先确认目标岗位、城市、薪资和休假偏好，再判断能力、经验与硬性标准，定下排除项，关键词按行业分配。
 2. **判真假：活跃度判断** — 按照对应平台发布特点判真假。
 3. **硬门槛排除** — 学历、年限、职责定位过不了硬门槛的，直接排除；写「优先」的只算短板。
-4. **能力匹配** — 把 JD 逐条对上简历证据，写清匹配、短板和风险。
+4. **能力匹配** — 先按职责归一岗位名，再把 JD 逐条对上简历证据，写清匹配、短板和风险。
 5. **输出清单** — 只报通过的岗位，结论只用可投递 / 观望 / 不要，每条标明休假制度：双休 / 单休 / 未注明；每条再加 1–2 句“企业真实方向”，依据招聘页方向、近期新岗类型和公开业务动态推断业务重心，无明确信号写“暂无明确信号”，不编造。
 6. **投递前核验** — 投递前再确认页面还开着、HR 还活跃。
 
@@ -142,6 +143,7 @@ npx skills add https://github.com/wandoum713/job-screening-skill
 
 ## 版本
 
+- **1.1.2** — 新增按职责归一岗位名：同一份工作在不同平台可能挂不同标题，同一个标题在不同公司也可能指不同工作；现在先按 JD 里的核心职责动作归一再判断，JD 至少命中 3 个核心动作才算同一职能，跨平台按公司 + 职责相似度去重，51JOB/智联先看职能字段再看标题。附四组已实测的归一示例（数据分析、品牌公关、内容运营、政府关系），照着样子换成自己的组就能用。
 - **1.1.1** — 仅改显示名，内容与 1.1.0 一致。
 - **1.1.0** — 判据从 `SKILL.md` 拆进 `references/`，补齐 `slug` / `version` / `displayName`，把触发词写进 `description`，加上 MIT 许可。判据内容跟 1.0.2 一字未改，只换了摆放方式。
 - **1.0.2** — 每条通过的岗加 1–2 句“企业真实方向”，依据招聘页方向、近期新岗类型和公开业务动态推断业务重心；无明确信号写“暂无明确信号”，不编造。

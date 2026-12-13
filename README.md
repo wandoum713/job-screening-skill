@@ -1,5 +1,13 @@
 # 投中啦skill·找工作投简历 一投即中
 
+投中啦—理想工作「筛」出来
+
+适合人群：跳槽、应届生、找工作、GAP期、观望机会
+
+核心能力：①搜岗 ②筛岗，硬条件不符先排掉 ③投递，浏览器全自动投递打招呼 ④投递反馈，哪家拒了哪家没回音 ⑤投递策略分析，投什么不投什么 ⑥拒岗冷却期，被拒三周内不再重复推
+
+触发词：帮我筛岗投递
+
 > ⭐ If this saves you time, please star it — it helps more job seekers find this skill.
 
 ## English

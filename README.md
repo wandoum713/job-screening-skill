@@ -1,12 +1,6 @@
 # 投中啦skill·找工作投简历 一投即中
 
-投中啦—理想工作「筛」出来
-
-适合人群：跳槽、应届生、找工作、GAP期、观望机会
-
-核心能力：①搜岗 ②筛岗，硬条件不符先排掉 ③投递，浏览器全自动投递打招呼 ④投递反馈，哪家拒了哪家没回音 ⑤投递策略分析，投什么不投什么 ⑥拒岗冷却期，被拒三周内不再重复推
-
-触发词：帮我筛岗投递
+Touzhongla (job-screening) · Screen your way to the right job — a job-search tool that searches, screens, applies and tracks feedback in one flow. For job seekers, career switchers, new graduates, people in a career gap, or anyone watching for opportunities. Core capabilities: ① Multi-keyword job search: searches multiple platforms with multiple keywords, verifies each posting is still open and the recruiter is active (no dead postings); ② Precise screening: matches your abilities to the JD (no rigid filtering), strictly filters by city, salary, education, industry and other hard requirements; ③ Application feedback: generates a personal HTML job-tracking page where you can mark application status, updated incrementally; ④ Feedback analysis: analyzes application strategy from feedback, digs into target companies' stage goals, and adjusts resume updates and application approach; ⑤ Rejection cooldown: no repeat recommendations within three weeks after a rejection; ⑥ One greeting per job: a greeting tailored to each JD, never the same line blasted to everyone. Trigger: help me screen and apply for jobs
 
 > ⭐ If this saves you time, please star it — it helps more job seekers find this skill.
 

@@ -22,7 +22,7 @@ Example run: **42 posts screened, 3 passed**.
 
 ![Demo preview](./preview.png)
 
-Example conditions: Project Manager / Shanghai · Suzhou / salary floor 20K / no pure-sales roles / rest-day preference: two-day weekend or single rest day (optional).
+Example conditions: Project Manager / Shanghai · Suzhou / salary floor 20K / exclusions filled in by the user — leave blank if none / rest-day preference: two-day weekend or single rest day (optional).
 
 ### Install
 
@@ -36,22 +36,25 @@ Or share the `SKILL.md` link with any AI agent that supports skills and ask it t
 
 ### How to use
 
-1. **Upload your latest resume** — this is the only required input.
-2. **Confirm your targets** — target role, city, salary floor, directions to exclude, rest-day preference (two-day weekend / single rest day). Anything you skip is inferred from your resume first, then confirmed with you.
-3. **Say "help me screen jobs"** — the agent opens your own browser, you log in yourself, and screening runs on the standard six-step process below.
+Say "help me screen and apply for jobs" — the agent opens your own browser, you log in yourself, and the six steps below run in order.
+
+1. **Search jobs** — upload your latest resume (the only required input) and confirm your targets: target role, city, salary floor, exclusions (fill in your own, or leave blank if none), and rest-day preference (two-day weekend / single rest day). Anything you skip is inferred from your resume first, then confirmed with you. The agent then searches multiple platforms with multiple keywords, verifying each posting is still open and the recruiter is active.
+2. **Screen jobs** — match your abilities to each JD (no rigid filtering), strictly filter by city, salary, education, industry and other hard requirements, and hand back one shortlist. Verdicts only: Apply / Watch / Skip, each with match / gaps / risks and rest-day pattern.
+3. **Application-feedback HTML tracking page** — a personal HTML job-tracking page where you can mark application status, updated incrementally as you apply and hear back.
+4. **Feedback analysis** — analyze your application strategy from the feedback, dig into target companies' stage goals, and adjust resume updates and application approach. Feedback is checked every day on every platform — not only when there is a new message.
+5. **Rejection cooldown** — after a rejection, similar roles are not recommended again for three weeks (judged by JD duty similarity, not just company or title).
+6. **One greeting per job** — a greeting tailored to each JD, never the same line blasted to everyone.
 
 The skill never touches captchas and never bypasses login. It does not decide for you — whether to apply, and to which job, is always your call.
 
-### How it screens — six steps
+### How it works — six steps
 
-1. **Read the resume** — confirm targets, hard requirements, and exclusions; keywords are assigned per industry.
-2. **Verify authenticity** — only posts from the last 30 days. Judged by publish date plus HR activity (platform-specific rules): HR inactive for 30+ days means a fake or zombie post — excluded.
-3. **Hard-requirement filter** — degree, years of specific-industry experience, and level. A stated "X years of [specific industry] experience" is a hard gate; "preferred" is a gap to flag, not a blocker.
-4. **Match capabilities** — first normalize titles by duties: a title is only an entry point, so group synonyms by resume capability and count a hit as the same function only when its JD contains at least 3 of the function's core actions; then check each JD requirement line by line against resume evidence; matches, gaps, and risks written out.
-5. **Output the shortlist** — only passing jobs, each with match / gaps / risks, rest-day pattern, and a 1–2 sentence note on the employer's **real business direction** (inferred from its hiring page, recent new roles, and public business updates; "no clear signal" when there is none — never fabricated). Verdicts only: Apply / Watch / Skip.
-6. **Pre-apply check** — confirm the page is still live and HR is still active before applying.
-
-Two standing rules: a company that rejects you puts its similar roles on a **3-week cooldown** (judged by JD similarity, not just company or title), and application feedback is checked **every day** on every platform — not only when there is a new message.
+1. **Search jobs** — read the resume, confirm targets, hard requirements, and exclusions (fill in your own, or leave blank if none); keywords are assigned per industry, then multiple platforms are searched with multiple keywords, verifying each posting is still open and the recruiter is active.
+2. **Screen jobs** — verify authenticity first (only posts from the last 30 days; judged by publish date plus HR activity, with platform-specific rules — HR inactive for 30+ days means a fake or zombie post, excluded), then the hard-requirement filter (degree, years of specific-industry experience, and level; a stated "X years of [specific industry] experience" is a hard gate, "preferred" is a gap to flag, not a blocker), then match capabilities: normalize titles by duties first (a hit counts as the same function only when its JD contains at least 3 of the function's core actions), check each JD requirement line by line against resume evidence, and output only passing jobs with match / gaps / risks, rest-day pattern, and a 1–2 sentence note on the employer's **real business direction** ("no clear signal" when there is none — never fabricated). Confirm the page is still live and HR is still active before applying.
+3. **Application-feedback HTML tracking page** — generate a personal HTML page to mark application status, updated incrementally.
+4. **Feedback analysis** — analyze application strategy from feedback, dig into target companies' stage goals, and adjust resume updates and application approach.
+5. **Rejection cooldown** — no repeat recommendations of similar roles within three weeks after a rejection.
+6. **One greeting per job** — tailor the greeting to each JD; never blast the same line to everyone.
 
 ### What it won't do
 
@@ -65,6 +68,7 @@ Built for the **Chinese job market** — Liepin, BOSS Zhipin, and 51job — and 
 
 ### Version
 
+- **v1.2.3** — Usage steps updated to the six-step flow: search jobs / screen jobs / application-feedback HTML tracking page / feedback analysis / rejection cooldown / one greeting per job. Example conditions no longer preset exclusions — exclusions are filled in by the user, or left blank if none.
 - **v1.1.2** — Title normalization by duties: the same work can carry different titles across platforms, and the same title can mean different work at different companies — so the skill now normalizes by the JD's core duty actions before judging (a hit counts as the same function only when its JD contains at least 3 of the function's core actions), deduplicates across platforms by company plus duty similarity, and reads the platform function field before the title on 51job and Zhilian. Includes four verified example groups (data analysis, brand PR, content operations, government relations) to copy the pattern from and replace with your own.
 - **v1.1.1** — Display name only. Content is identical to v1.1.0.
 - **v1.1.0** — Screening criteria split out of `SKILL.md` into `references/` (change the criteria in one file); added `slug` / `version` / `displayName`; triggers written into the description; MIT license added. Criteria content unchanged from v1.0.2.
@@ -95,7 +99,7 @@ MIT License, Copyright (c) 2026 wandoum713.
 
 ![展示页预览](./preview.png)
 
-示例条件：项目经理 / 上海 · 苏州 / 薪资下限 20K / 不要纯销售岗 / 休假偏好 双休 / 单休（可选）
+示例条件：项目经理 / 上海 · 苏州 / 薪资下限 20K / 排除项使用者自己填，没有就不填 / 休假偏好 双休 / 单休（可选）
 
 ## 安装
 
@@ -107,23 +111,23 @@ npx skills add https://github.com/wandoum713/job-screening-skill
 
 ## 使用步骤
 
-1. **复制 Skill** — 把这份 Skill 的全文复制下来。
-2. **上传最新版简历** — 把简历粘进同一个对话框，一起发送。这是唯一必填的输入。
-3. **可选输入** — 目标岗位、城市、薪资下限、明确不要的方向、休假偏好（双休 / 单休）。填了按你的来；不填，先从简历反推，再逐项跟你确认。
-4. **固定输出** — 每次跑完，交出的都是同一份筛选清单，每条都标明休假制度（双休 / 单休 / 未注明），结论只有三种：可投递 / 观望 / 不要。
+1. **搜岗** — 复制或安装这份 Skill，上传最新版简历（唯一必填的输入），确认目标岗位、城市、薪资下限、排除项（使用者自己填，没有就不填）、休假偏好（双休 / 单休）；不填的先从简历反推，再逐项跟你确认。然后多关键词、多平台搜岗，逐条核实在招岗位与 HR 活跃度，杜绝失效岗。
+2. **筛岗** — 按能力匹配 JD（不生硬过滤），城市、薪资、学历、行业等硬要求严格过滤；每次跑完交出的都是同一份筛选清单，每条标明休假制度（双休 / 单休 / 未注明），结论只有三种：可投递 / 观望 / 不要。
+3. **投递反馈 HTML 追踪页** — 生成个人定制 HTML 岗位追踪页面，可标记投递状态、增量更新；投递反馈每天查一次，每个平台都要看，不只看新消息。
+4. **反馈分析** — 根据反馈分析投递策略，挖掘目标企业阶段目标，更新简历及投递思路。
+5. **拒岗冷却** — 被拒后三周内不重复推荐同类岗位（按岗位职责相似度判，不只看公司名或岗位名）。
+6. **一岗一用** — 打招呼用语按每个 JD 定制，不群发同一句。
 
-## 执行步骤：它怎么筛
+## 执行步骤：六步
 
-六步走完，才出一份清单。先定标准，再判真假，过不了硬门槛的直接排除，最后才谈匹配。
+搜岗、筛岗、投递、查反馈一站式，六步走完。
 
-1. **解读简历** — 先确认目标岗位、城市、薪资和休假偏好，再判断能力、经验与硬性标准，定下排除项，关键词按行业分配。
-2. **判真假：活跃度判断** — 按照对应平台发布特点判真假。
-3. **硬门槛排除** — 学历、年限、职责定位过不了硬门槛的，直接排除；写「优先」的只算短板。
-4. **能力匹配** — 先按职责归一岗位名，再把 JD 逐条对上简历证据，写清匹配、短板和风险。
-5. **输出清单** — 只报通过的岗位，结论只用可投递 / 观望 / 不要，每条标明休假制度：双休 / 单休 / 未注明；每条再加 1–2 句“企业真实方向”，依据招聘页方向、近期新岗类型和公开业务动态推断业务重心，无明确信号写“暂无明确信号”，不编造。
-6. **投递前核验** — 投递前再确认页面还开着、HR 还活跃。
-
-另有两条常驻规则：被一家公司拒了，同类岗位进 3 周冷却期（按岗位职责相似度判，不只看公司名或岗位名）；投递反馈每天查一次，每个平台都要看，不只看新消息。
+1. **搜岗** — 先解读简历，确认目标岗位、城市、薪资下限、排除项（使用者自己填，没有就不填）和休假偏好，判断能力、经验与硬性标准，关键词按行业分配；再多关键词、多平台搜岗，逐条核实在招岗位与 HR 活跃度。
+2. **筛岗** — 先判真假：按照对应平台发布特点和 HR 活跃度判真假，失效岗排除；再过硬门槛：学历、年限、职责定位过不了的直接排除，写「优先」的只算短板；再按职责归一岗位名（JD 至少命中 3 个核心职责动作才算同一职能），把 JD 逐条对上简历证据，写清匹配、短板和风险；只报通过的岗位，结论只用可投递 / 观望 / 不要，每条标明休假制度：双休 / 单休 / 未注明；每条再加 1–2 句“企业真实方向”，依据招聘页方向、近期新岗类型和公开业务动态推断业务重心，无明确信号写“暂无明确信号”，不编造。投递前再确认页面还开着、HR 还活跃。
+3. **投递反馈 HTML 追踪页** — 生成个人定制 HTML 岗位追踪页面，可标记投递状态、增量更新。
+4. **反馈分析** — 根据反馈分析投递策略，挖掘目标企业阶段目标，更新简历及投递思路；投递反馈每天查一次，每个平台都要看。
+5. **拒岗冷却** — 被一家公司拒了，同类岗位进 3 周冷却期，不重复推荐。
+6. **一岗一用** — 打招呼用语按每个 JD 定制，一岗一用，不群发。
 
 ## 不做什么
 
@@ -134,8 +138,8 @@ npx skills add https://github.com/wandoum713/job-screening-skill
 ## 怎么用
 
 1. 复制 Skill，粘贴进任意 AI 对话框，并发送简历。
-2. 确认目标岗位、城市、薪资和休假偏好（双休 / 单休）。
-3. 即可开始筛选。
+2. 确认目标岗位、城市、薪资下限、排除项（使用者自己填，没有就不填）和休假偏好（双休 / 单休）。
+3. 即可开始：搜岗 → 筛岗 → 投递反馈 HTML 追踪页 → 反馈分析 → 拒岗冷却 → 一岗一用。
 
 ## 看效果
 
@@ -145,6 +149,7 @@ npx skills add https://github.com/wandoum713/job-screening-skill
 
 ## 版本
 
+- **1.2.3** — 使用步骤更新为六步：搜岗 / 筛岗 / 投递反馈 HTML 追踪页 / 反馈分析 / 拒岗冷却 / 一岗一用；示例条件不再预设排除项，改为排除项使用者自己填，没有就不填。
 - **1.1.2** — 新增按职责归一岗位名：同一份工作在不同平台可能挂不同标题，同一个标题在不同公司也可能指不同工作；现在先按 JD 里的核心职责动作归一再判断，JD 至少命中 3 个核心动作才算同一职能，跨平台按公司 + 职责相似度去重，51JOB/智联先看职能字段再看标题。附四组已实测的归一示例（数据分析、品牌公关、内容运营、政府关系），照着样子换成自己的组就能用。
 - **1.1.1** — 仅改显示名，内容与 1.1.0 一致。
 - **1.1.0** — 判据从 `SKILL.md` 拆进 `references/`，补齐 `slug` / `version` / `displayName`，把触发词写进 `description`，加上 MIT 许可。判据内容跟 1.0.2 一字未改，只换了摆放方式。
@@ -161,4 +166,4 @@ MIT License，Copyright (c) 2026 wandoum713。
 
 ---
 
-本页示例统一使用：项目经理 / 上海·苏州 / 薪资下限 20K / 不要纯销售岗。
+本页示例统一使用：项目经理 / 上海·苏州 / 薪资下限 20K / 排除项使用者自己填，没有就不填。

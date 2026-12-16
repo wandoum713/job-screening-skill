@@ -1,6 +1,6 @@
 # 投中啦skill·找工作投简历 一投即中
 
-投中啦（job-screening）· 理想工作「筛」出来——求职找工作筛岗投递工具，帮求职者搜岗、筛岗、投递、查反馈一站式完成。适合找工作、求职、跳槽、转岗、应届生、GAP期、观望机会的人群。核心能力：①多关键词搜岗：多平台多关键词搜岗，逐条核实在招岗位与HR活跃度（杜绝失效岗）；②精细筛岗：按能力匹配JD（拒绝僵硬筛岗），城市、薪资、学历、行业等硬条件严格过滤；③投递反馈：生成个人定制HTML岗位追踪页面，可标记投递状态、增量更新；④反馈分析：根据反馈分析投递策略，挖掘目标企业阶段目标，调整简历更新及投递思路；⑤拒岗冷却：被拒三周内不重复推荐；⑥一岗一用打招呼用语：每个岗位按JD定制打招呼，不群发同一句。触发词：帮我筛岗投递。当用户提到找工作、求职、找岗位、投简历、跳槽、转岗、失业、岗位追踪、投递反馈，或提到BOSS直聘、猎聘、前程无忧51job时使用。
+投中啦（job-screening）· 理想工作「筛」出来——求职找工作筛岗投递工具，帮求职者搜岗、筛岗、投递、查反馈一站式完成。适合找工作、求职、跳槽、转岗、应届生、GAP期、观望机会的人群。核心能力：①多关键词搜岗：多平台多关键词搜岗，逐条核实在招岗位与HR活跃度（杜绝失效岗）；②精细筛岗：按能力匹配JD（拒绝僵硬筛岗），城市、薪资、学历、行业等硬条件严格过滤；③投递反馈：生成个人定制HTML岗位追踪页面，可标记投递状态、增量更新；④反馈分析：根据反馈分析投递策略，挖掘目标企业阶段目标，调整简历更新及投递思路；⑤拒岗冷却：被拒三周内不重复推荐；⑥一岗一用打招呼用语：每个岗位按JD定制打招呼，不群发同一句。触发词：帮我筛岗投递。当用户提到找工作、求职、找岗位、投简历、跳槽、转岗、失业、岗位追踪、投递反馈、校招、春招、实习、网申截止，或提到BOSS直聘、猎聘、前程无忧51job、智联招聘、国聘、拉勾、脉脉时使用。
 
 > ⭐ If this saves you time, please star it — it helps more job seekers find this skill.
 
@@ -61,10 +61,11 @@ Two standing rules: a company that rejects you puts its similar roles on a **3-w
 
 ### Scope
 
-Built for the **Chinese job market** — Liepin, BOSS Zhipin, and 51job — and Chinese-language JDs. The screening rules in `SKILL.md` are written in Chinese. The workflow logic transfers to other markets, but the platform-specific authenticity checks are China-specific.
+Built for the **Chinese job market** — Liepin, BOSS Zhipin, 51job, Zhilian (Zhaopin), Guopin (state-owned-enterprise recruiting), Lagou, and Maimai (referral/network) — and Chinese-language JDs. The screening rules in `SKILL.md` are written in Chinese. The workflow logic transfers to other markets, but the platform-specific authenticity checks are China-specific.
 
 ### Version
 
+- **v1.3.0** — Seven-platform rules: added Zhilian, Guopin, Lagou and Maimai search/screen/apply/feedback differences (`references/平台规则.md`) — Zhilian is resume-apply type with publisher-activity checks and 投递成功/被查看/有意向/邀面试/不合适 states; Guopin is official-entry online-application type judged by announcement, deadline and per-company application caps, silence is not rejection; Lagou is internet-vertical resume-apply; Maimai is referral/network type, not a standard apply platform. Trigger sentence now names all seven platforms. Campus/internship mode added in the same release (`references/校招规则.md`): cohort/deadline/volunteer/referral tracking, cohort mismatch blocked. Installed users: re-download or re-run install to update.
 - **v1.2.6** — Description now ends with an explicit trigger sentence (job-search / resume / BOSS Zhipin / Liepin / 51job mentions) so marketplace search and installed agents match real user phrasing, not only the coined trigger phrase. Fixed name, positioning, six capabilities and trigger phrase unchanged.
 - **v1.2.5** — HTML tracking page now ships as a bundled single-file template (`references/tracking-template.html`): agents only fill in one `JOBS` data line instead of rewriting the page; status persists in localStorage with export/import backup. Added fallback paths for chat-only agents (e.g. Doubao/Coze, Wenxin, Tongyi) that cannot open a browser or write files — output the filled HTML as a code block to save as `.html`, or degrade to a Markdown table and say so; never pretend to have searched/applied/generated. Copy-paste install now requires the `references/` files too.
 
@@ -148,7 +149,8 @@ npx skills add https://github.com/wandoum713/job-screening-skill
 
 ## 版本
 
-- **1.2.6** — 简介尾部追加触发句：当用户提到找工作、求职、找岗位、投简历、跳槽、转岗、失业、岗位追踪、投递反馈，或提到BOSS直聘、猎聘、前程无忧51job时使用。让站内搜索与已安装 Agent 按用户真实说法匹配，不只认生造触发词；名称、定位、六项能力、触发词不变。
+- **1.3.0** — 七平台规则：新增智联招聘、国聘、拉勾、脉脉的搜/筛/投/查差异（`references/平台规则.md`）。智联投简历型，看发布者活跃与回复标识，状态投递成功/被查看/有意向/邀面试/不合适；国聘网申型，先判官方入口与报名截止、每企限投，无消息不算被拒；拉勾互联网垂直投简历型；脉脉人脉内推型，不是标准投递平台，内推消息经确认再发、不群发。简介触发句同步七平台。同版补校招/实习模式（`references/校招规则.md`）：首次先分流社招/校招/实习，校招必问毕业年月与三方/社保状态，目标企业清单×官网校招页核验，截止/志愿/内推码进追踪页（无码明说走官网），届别不符直接拦截。已安装用户重新下载或重跑安装命令更新。
+- **1.2.6** — 简介尾部追加触发句：当用户提到找工作、求职、找岗位、投简历、跳槽、转岗、失业、岗位追踪、投递反馈、校招、春招、实习、网申截止，或提到BOSS直聘、猎聘、前程无忧51job时使用。让站内搜索与已安装 Agent 按用户真实说法匹配，不只认生造触发词；名称、定位、六项能力、触发词不变。
 - **1.2.5** — HTML 追踪页改为包内单文件模板（`references/tracking-template.html`）：Agent 只填一行 `JOBS` 数据，不再现写页面；状态存 localStorage，关掉重开还在，可导出/导入备份。补不能开浏览器/不能写文件的对话型 Agent（豆包/扣子、文心、通义等）降级路径：输出填好数据的 HTML 代码块存为 .html 打开，再不行降级 Markdown 表格并明说，不假装已搜已投已生成。复制全文安装须连 references 一并贴。
 
 - **1.1.2** — 新增按职责归一岗位名：同一份工作在不同平台可能挂不同标题，同一个标题在不同公司也可能指不同工作；现在先按 JD 里的核心职责动作归一再判断，JD 至少命中 3 个核心动作才算同一职能，跨平台按公司 + 职责相似度去重，51JOB/智联先看职能字段再看标题。附四组已实测的归一示例（数据分析、品牌公关、内容运营、政府关系），照着样子换成自己的组就能用。

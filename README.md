@@ -1,5 +1,7 @@
 # 投中啦skill·找工作投简历 一投即中
 
+投中啦 JobSniper
+
 投中啦（job-screening）· 理想工作「筛」出来——求职找工作筛岗投递工具，帮求职者搜岗、筛岗、投递、查反馈一站式完成。适合找工作、求职、跳槽、转岗、GAP期、观望机会的人群。核心能力：①多关键词搜岗：多平台多关键词搜岗，逐条核实在招岗位与HR活跃度（杜绝失效岗）；②精细筛岗：按能力匹配JD（拒绝僵硬筛岗），城市、薪资、学历、行业等硬条件严格过滤；③投递反馈：生成个人定制HTML岗位追踪页面，可标记投递状态、增量更新；④反馈分析：根据反馈分析投递策略，挖掘目标企业阶段目标，调整简历更新及投递思路；⑤拒岗冷却：被拒三周内不重复推荐；⑥一岗一用打招呼用语：每个岗位按JD定制打招呼，不群发同一句。触发词：帮我筛岗投递。当用户提到找工作、求职、找岗位、投简历、跳槽、转岗、失业、岗位追踪、投递反馈，或提到BOSS直聘、猎聘、前程无忧51job、智联招聘、国聘、拉勾、脉脉时使用。
 
 > ⭐ If this saves you time, please star it — it helps more job seekers find this skill.
@@ -65,6 +67,7 @@ Built for the **Chinese job market** — Liepin, BOSS Zhipin, 51job, Zhilian (Zh
 
 ### Version
 
+- **v1.3.3** — English name set to JobSniper (display_name_en); WorkBuddy display fields merged into the standard package. Content otherwise identical to v1.3.2. Installed users: re-download or re-run install to update.
 - **v1.3.2** — Social-recruitment only: removed the campus/internship mode added in v1.3.0 (triage question, campus rules file, campus/intern tracking states and cohort check deleted); description triggers no longer name campus/internship terms. Installed users: re-download or re-run install to update.
 - **v1.3.1** — Confusion fixes: the track-triage question is asked in exactly one place; tracking-page status dropdowns are filtered per row track (social/campus/intern); campus-only fields render only on campus rows; cohort eligibility is an executable graduation-window check (pass / mismatch blocked / unverified held). Installed users: re-download or re-run install to update.
 - **v1.3.0** — Seven-platform rules: added Zhilian, Guopin, Lagou and Maimai search/screen/apply/feedback differences (`references/平台规则.md`) — Zhilian is resume-apply type with publisher-activity checks and 投递成功/被查看/有意向/邀面试/不合适 states; Guopin is official-entry online-application type judged by announcement, deadline and per-company application caps, silence is not rejection; Lagou is internet-vertical resume-apply; Maimai is referral/network type, not a standard apply platform. Trigger sentence now names all seven platforms. Campus/internship mode added in the same release (`references/校招规则.md`): cohort/deadline/volunteer/referral tracking, cohort mismatch blocked. Installed users: re-download or re-run install to update.
@@ -151,6 +154,7 @@ npx skills add https://github.com/wandoum713/job-screening-skill
 
 ## 版本
 
+- **1.3.3** — 英文名定为 JobSniper（display_name_en）；WorkBuddy 展示四字段并入通用包统一，不再出专用包。内容与 1.3.2 一致。已安装用户重新下载或重跑安装命令更新。
 - **1.3.2** — 只留社招：移除 v1.3.0 加入的校招/实习模式（删分流问句、校招规则文件、追踪页校招/实习状态词与届别校验），简介去掉应届生人群与校招/春招/实习/网申截止触发词。已安装用户重新下载或重跑安装命令更新。
 - **1.3.1** — 防混乱修订：分流问句全包只写一处；追踪页状态下拉按行 track 过滤；校招字段仅校招行显示；届别改可执行校验（通过/不符拦截/待核实不投）。已安装用户重新下载或重跑安装命令更新。
 - **1.3.0** — 七平台规则：新增智联招聘、国聘、拉勾、脉脉的搜/筛/投/查差异（`references/平台规则.md`）。智联投简历型，看发布者活跃与回复标识，状态投递成功/被查看/有意向/邀面试/不合适；国聘网申型，先判官方入口与报名截止、每企限投，无消息不算被拒；拉勾互联网垂直投简历型；脉脉人脉内推型，不是标准投递平台，内推消息经确认再发、不群发。简介触发句同步七平台。同版补校招/实习模式（`references/校招规则.md`）：校招必问毕业年月与三方/社保状态，目标企业清单×官网校招页核验，截止/志愿/内推码进追踪页（无码明说走官网），届别不符直接拦截。已安装用户重新下载或重跑安装命令更新。

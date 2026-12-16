@@ -1,9 +1,13 @@
 ---
 name: job-screening
 slug: job-screening
-version: 1.3.2
+version: 1.3.3
 displayName: 投中啦skill·找工作投简历 一投即中
 description: 投中啦（job-screening）· 理想工作「筛」出来——求职找工作筛岗投递工具，帮求职者搜岗、筛岗、投递、查反馈一站式完成。适合找工作、求职、跳槽、转岗、GAP期、观望机会的人群。核心能力：①多关键词搜岗：多平台多关键词搜岗，逐条核实在招岗位与HR活跃度（杜绝失效岗）；②精细筛岗：按能力匹配JD（拒绝僵硬筛岗），城市、薪资、学历、行业等硬条件严格过滤；③投递反馈：生成个人定制HTML岗位追踪页面，可标记投递状态、增量更新；④反馈分析：根据反馈分析投递策略，挖掘目标企业阶段目标，调整简历更新及投递思路；⑤拒岗冷却：被拒三周内不重复推荐；⑥一岗一用打招呼用语：每个岗位按JD定制打招呼，不群发同一句。触发词：帮我筛岗投递。当用户提到找工作、求职、找岗位、投简历、跳槽、转岗、失业、岗位追踪、投递反馈，或提到BOSS直聘、猎聘、前程无忧51job、智联招聘、国聘、拉勾、脉脉时使用。
+display_name: "投中啦"
+display_name_en: "JobSniper"
+description_zh: "投中啦（job-screening）· 理想工作「筛」出来——求职找工作筛岗投递工具，帮求职者搜岗、筛岗、投递、查反馈一站式完成。触发词：帮我筛岗投递"
+description_en: "JobSniper — AI job-screening skill for Chinese job platforms (BOSS Zhipin, Liepin, 51job, Zhaopin, Guopin, Lagou, Maimai): search, screen, apply, and track feedback in one flow, filtering roles by hard requirements with a three-week rejection cooldown. Trigger: help me screen jobs and apply."
 ---
 
 # 投中啦skill·找工作投简历 一投即中

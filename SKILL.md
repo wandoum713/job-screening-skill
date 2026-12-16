@@ -1,16 +1,18 @@
 ---
 name: job-screening
 slug: job-screening
-version: 1.3.3
-displayName: 投中啦skill·找工作投简历 一投即中
-description: 投中啦（job-screening）· 理想工作「筛」出来——求职找工作筛岗投递工具，帮求职者搜岗、筛岗、投递、查反馈一站式完成。适合找工作、求职、跳槽、转岗、GAP期、观望机会的人群。核心能力：①多关键词搜岗：多平台多关键词搜岗，逐条核实在招岗位与HR活跃度（杜绝失效岗）；②精细筛岗：按能力匹配JD（拒绝僵硬筛岗），城市、薪资、学历、行业等硬条件严格过滤；③投递反馈：生成个人定制HTML岗位追踪页面，可标记投递状态、增量更新；④反馈分析：根据反馈分析投递策略，挖掘目标企业阶段目标，调整简历更新及投递思路；⑤拒岗冷却：被拒三周内不重复推荐；⑥一岗一用打招呼用语：每个岗位按JD定制打招呼，不群发同一句。触发词：帮我筛岗投递。当用户提到找工作、求职、找岗位、投简历、跳槽、转岗、失业、岗位追踪、投递反馈，或提到BOSS直聘、猎聘、前程无忧51job、智联招聘、国聘、拉勾、脉脉时使用。
+version: 1.3.4
+displayName: "JobSniper"
+description: "JobSniper (job-screening) — an AI skill for Chinese job platforms: search, screen, apply, track feedback in one flow. Experienced hires only; campus recruiting/internships not supported. Six capabilities: (1) multi-keyword search, verifying each post is still open and HR is active; (2) fine-grained screening matching resume to JD, strictly filtering hard requirements (city, salary, degree, industry); (3) a personal HTML application-tracking page with statuses and incremental updates; (4) feedback analysis to adjust targeting, resume, and application strategy; (5) three-week cooldown after rejection, similar roles not re-recommended; (6) a tailored greeting per role based on its JD, never one mass message. Platforms: BOSS Zhipin, Liepin, 51job, Zhaopin, Guopin, Lagou, Maimai. Trigger phrases: help me screen jobs and apply / screen jobs for me / find me a job / apply for jobs for me / 帮我筛岗投递. Use when the user mentions job hunting, submitting a resume, changing jobs, application feedback, Chinese keywords 找工作 / 投简历, or any platform above."
 display_name: "投中啦"
 display_name_en: "JobSniper"
 description_zh: "投中啦（job-screening）· 理想工作「筛」出来——求职找工作筛岗投递工具，帮求职者搜岗、筛岗、投递、查反馈一站式完成。触发词：帮我筛岗投递"
-description_en: "JobSniper — AI job-screening skill for Chinese job platforms (BOSS Zhipin, Liepin, 51job, Zhaopin, Guopin, Lagou, Maimai): search, screen, apply, and track feedback in one flow, filtering roles by hard requirements with a three-week rejection cooldown. Trigger: help me screen jobs and apply."
+description_en: "JobSniper (job-screening) — an AI skill for Chinese job platforms: search, screen, apply, track feedback in one flow. Experienced hires only; campus recruiting/internships not supported. Six capabilities: (1) multi-keyword search, verifying each post is still open and HR is active; (2) fine-grained screening matching resume to JD, strictly filtering hard requirements (city, salary, degree, industry); (3) a personal HTML application-tracking page with statuses and incremental updates; (4) feedback analysis to adjust targeting, resume, and application strategy; (5) three-week cooldown after rejection, similar roles not re-recommended; (6) a tailored greeting per role based on its JD, never one mass message. Platforms: BOSS Zhipin, Liepin, 51job, Zhaopin, Guopin, Lagou, Maimai. Trigger phrases: help me screen jobs and apply / screen jobs for me / find me a job / apply for jobs for me / 帮我筛岗投递. Use when the user mentions job hunting, submitting a resume, changing jobs, application feedback, Chinese keywords 找工作 / 投简历, or any platform above."
 ---
 
-# 投中啦skill·找工作投简历 一投即中
+# JobSniper — Screen Jobs, Apply with Aim
+
+> This skill operates on Chinese job platforms; instructions are in Chinese, trigger phrases: help me screen jobs and apply / 帮我筛岗投递
 
 把筛岗变成标准流程，重复工作交给 AI Agent。
 
@@ -108,7 +110,7 @@ description_en: "JobSniper — AI job-screening skill for Chinese job platforms 
 
 ## 首次使用
 
-使用者只说「帮我筛岗投递」时，按「运行交互」第 0 步收齐社招 intake；齐了再开浏览器，条件不齐不先搜。简历只在使用者自己的会话里用，不上传第三方网站。
+使用者只说「帮我筛岗投递」或英文触发词 help me screen jobs and apply / screen jobs for me / find me a job 时，按「运行交互」第 0 步收齐社招 intake；齐了再开浏览器，条件不齐不先搜。简历只在使用者自己的会话里用，不上传第三方网站。
 
 ## 不做什么
 

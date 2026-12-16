@@ -13,17 +13,18 @@
 <table><thead><tr><th>公司 / 岗位</th><th>城市 / 薪资 / 休假</th><th>结论</th><th>命中 / 缺口 / 风险</th><th>状态</th><th>链接</th></tr></thead><tbody id="tb"></tbody></table>
 <script>
 // Agent 只改这一行数据；id 用「公司+岗位名」，增量更新时同 id 不重复加行。
-const JOBS=[{"id":"示例公司+品牌经理","company":"示例公司","title":"品牌经理","city":"上海","salary":"20-25K","rest":"双休","verdict":"可投递","hit":"命中：…","gap":"缺口：…","risk":"风险：…","url":"https://example.com/job/1"}];
+const JOBS=[{"id":"示例公司+品牌经理","company":"示例公司","title":"品牌经理","city":"上海","salary":"20-25K","rest":"双休","verdict":"可投递","hit":"命中：…","gap":"缺口：…","risk":"风险：…","url":"https://example.com/job/1"},{"id":"示例企业+2026届春招管培生","company":"示例企业","title":"管培生（校招）","city":"苏州","salary":"面议","rest":"未注明","verdict":"可投递","batch":"2026届春招","deadline":"2027-03-31","referral":"无码，走官网","volunteer":"志愿1/2","hit":"命中：届别专业符合","gap":"缺口：…","risk":"风险：截止前网申","url":"https://example.com/campus/1"}];
 const KEY="touzhongla-status-v1";
 let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 const tb=document.getElementById("tb"),f=document.getElementById("f");
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function render(){tb.innerHTML="";JOBS.filter(j=>!f.value||j.verdict===f.value).forEach(j=>{
+function render(){tb.innerHTML="";JOBS.filter(j=>!f.value||j.verdict===f.value).sort((a,b)=>(a.deadline||"9999")<(b.deadline||"9999")?-1:1).forEach(j=>{
  const tr=document.createElement("tr");
- tr.innerHTML=`<td><b>${esc(j.company)}</b><br>${esc(j.title)}</td><td>${esc(j.city)}<br>${esc(j.salary)}<br>${esc(j.rest||"未注明")}</td><td>${esc(j.verdict)}</td><td>${esc(j.hit)}<br>${esc(j.gap)}<br>${esc(j.risk)}</td><td></td><td>${/^https?:\/\//.test(j.url||"")?`<a href="${esc(j.url)}" target="_blank" rel="noopener">详情</a>`:"—"}</td>`;
+ const camp=j.batch?`<br>${esc(j.batch)}${j.deadline?" · 截止 "+esc(j.deadline):""}${j.volunteer?" · "+esc(j.volunteer):""}<br>内推：${esc(j.referral||"无码，走官网")}`:"";
+ tr.innerHTML=`<td><b>${esc(j.company)}</b><br>${esc(j.title)}${camp}</td><td>${esc(j.city)}<br>${esc(j.salary)}<br>${esc(j.rest||"未注明")}</td><td>${esc(j.verdict)}</td><td>${esc(j.hit)}<br>${esc(j.gap)}<br>${esc(j.risk)}</td><td></td><td>${/^https?:\/\//.test(j.url||"")?`<a href="${esc(j.url)}" target="_blank" rel="noopener">详情</a>`:"—"}</td>`;
  const sel=document.createElement("select");
- ["待投","已投","面试中","已拒","冷却中"].forEach(s=>{const o=document.createElement("option");o.textContent=s;sel.appendChild(o)});
- sel.value=saved[j.id]||"待投";
+ ["待投","已投","面试中","已拒","冷却中","待开放","待网申","已网申","测评","笔试","群面","专业面","HR面","意向书","offer","三方","已截止","无岗"].forEach(s=>{const o=document.createElement("option");o.textContent=s;sel.appendChild(o)});
+ sel.value=saved[j.id]||(j.batch?"待网申":"待投");
  sel.onchange=()=>{saved[j.id]=sel.value;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){alert("此浏览器不能保存状态，请用「导出状态备份」")}};
  tr.children[4].appendChild(sel);tb.appendChild(tr);});}
 f.onchange=render;render();

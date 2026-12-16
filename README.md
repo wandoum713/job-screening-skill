@@ -1,12 +1,6 @@
 # 投中啦skill·找工作投简历 一投即中
 
-投中啦—理想工作「筛」出来
-
-适合人群：跳槽、应届生、找工作、GAP期、观望机会
-
-核心能力：①搜岗 ②筛岗，硬条件不符先排掉 ③投递，浏览器全自动投递打招呼 ④投递反馈，哪家拒了哪家没回音 ⑤投递策略分析，投什么不投什么 ⑥拒岗冷却期，被拒三周内不再重复推
-
-触发词：帮我筛岗投递
+投中啦（job-screening）· 理想工作「筛」出来——求职找工作筛岗投递工具，帮求职者搜岗、筛岗、投递、查反馈一站式完成。适合找工作、求职、跳槽、转岗、应届生、GAP期、观望机会的人群。核心能力：①多关键词搜岗：多平台多关键词搜岗，逐条核实在招岗位与HR活跃度（杜绝失效岗）；②精细筛岗：按能力匹配JD（拒绝僵硬筛岗），城市、薪资、学历、行业等硬条件严格过滤；③投递反馈：生成个人定制HTML岗位追踪页面，可标记投递状态、增量更新；④反馈分析：根据反馈分析投递策略，挖掘目标企业阶段目标，调整简历更新及投递思路；⑤拒岗冷却：被拒三周内不重复推荐；⑥一岗一用打招呼用语：每个岗位按JD定制打招呼，不群发同一句。触发词：帮我筛岗投递。当用户提到找工作、求职、找岗位、投简历、跳槽、转岗、失业、岗位追踪、投递反馈，或提到BOSS直聘、猎聘、前程无忧51job时使用。
 
 > ⭐ If this saves you time, please star it — it helps more job seekers find this skill.
 
@@ -28,7 +22,7 @@ Example run: **42 posts screened, 3 passed**.
 
 ![Demo preview](./preview.png)
 
-Example conditions: Project Manager / Shanghai · Suzhou / salary floor 20K / no pure-sales roles / rest-day preference: two-day weekend or single rest day (optional).
+Example conditions: Project Manager / Shanghai · Suzhou / salary floor 20K / exclusions: fill in your own, or leave blank / rest-day preference: two-day weekend or single rest day (optional).
 
 ### Install
 
@@ -71,6 +65,7 @@ Built for the **Chinese job market** — Liepin, BOSS Zhipin, and 51job — and 
 
 ### Version
 
+- **v1.2.6** — Description now ends with an explicit trigger sentence (job-search / resume / BOSS Zhipin / Liepin / 51job mentions) so marketplace search and installed agents match real user phrasing, not only the coined trigger phrase. Fixed name, positioning, six capabilities and trigger phrase unchanged.
 - **v1.2.5** — HTML tracking page now ships as a bundled single-file template (`references/tracking-template.html`): agents only fill in one `JOBS` data line instead of rewriting the page; status persists in localStorage with export/import backup. Added fallback paths for chat-only agents (e.g. Doubao/Coze, Wenxin, Tongyi) that cannot open a browser or write files — output the filled HTML as a code block to save as `.html`, or degrade to a Markdown table and say so; never pretend to have searched/applied/generated. Copy-paste install now requires the `references/` files too.
 
 - **v1.1.2** — Title normalization by duties: the same work can carry different titles across platforms, and the same title can mean different work at different companies — so the skill now normalizes by the JD's core duty actions before judging (a hit counts as the same function only when its JD contains at least 3 of the function's core actions), deduplicates across platforms by company plus duty similarity, and reads the platform function field before the title on 51job and Zhilian. Includes four verified example groups (data analysis, brand PR, content operations, government relations) to copy the pattern from and replace with your own.
@@ -103,7 +98,7 @@ MIT License, Copyright (c) 2026 wandoum713.
 
 ![展示页预览](./preview.png)
 
-示例条件：项目经理 / 上海 · 苏州 / 薪资下限 20K / 不要纯销售岗 / 休假偏好 双休 / 单休（可选）
+示例条件：项目经理 / 上海 · 苏州 / 薪资下限 20K / 明确不要：（使用者自己填，没有就不填）/ 休假偏好 双休 / 单休（可选）
 
 ## 安装
 
@@ -153,6 +148,7 @@ npx skills add https://github.com/wandoum713/job-screening-skill
 
 ## 版本
 
+- **1.2.6** — 简介尾部追加触发句：当用户提到找工作、求职、找岗位、投简历、跳槽、转岗、失业、岗位追踪、投递反馈，或提到BOSS直聘、猎聘、前程无忧51job时使用。让站内搜索与已安装 Agent 按用户真实说法匹配，不只认生造触发词；名称、定位、六项能力、触发词不变。
 - **1.2.5** — HTML 追踪页改为包内单文件模板（`references/tracking-template.html`）：Agent 只填一行 `JOBS` 数据，不再现写页面；状态存 localStorage，关掉重开还在，可导出/导入备份。补不能开浏览器/不能写文件的对话型 Agent（豆包/扣子、文心、通义等）降级路径：输出填好数据的 HTML 代码块存为 .html 打开，再不行降级 Markdown 表格并明说，不假装已搜已投已生成。复制全文安装须连 references 一并贴。
 
 - **1.1.2** — 新增按职责归一岗位名：同一份工作在不同平台可能挂不同标题，同一个标题在不同公司也可能指不同工作；现在先按 JD 里的核心职责动作归一再判断，JD 至少命中 3 个核心动作才算同一职能，跨平台按公司 + 职责相似度去重，51JOB/智联先看职能字段再看标题。附四组已实测的归一示例（数据分析、品牌公关、内容运营、政府关系），照着样子换成自己的组就能用。
@@ -171,4 +167,4 @@ MIT License，Copyright (c) 2026 wandoum713。
 
 ---
 
-本页示例统一使用：项目经理 / 上海·苏州 / 薪资下限 20K / 不要纯销售岗。
+本页示例统一使用：项目经理 / 上海·苏州 / 薪资下限 20K / 明确不要：（使用者自己填，没有就不填）。

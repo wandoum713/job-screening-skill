@@ -1,7 +1,7 @@
 ---
 name: job-screening
 slug: job-screening
-version: 1.3.4
+version: 1.3.5
 displayName: "JobSniper"
 description: "JobSniper (job-screening) — an AI skill for Chinese job platforms: search, screen, apply, track feedback in one flow. Experienced hires only; campus recruiting/internships not supported. Six capabilities: (1) multi-keyword search, verifying each post is still open and HR is active; (2) fine-grained screening matching resume to JD, strictly filtering hard requirements (city, salary, degree, industry); (3) a personal HTML application-tracking page with statuses and incremental updates; (4) feedback analysis to adjust targeting, resume, and application strategy; (5) three-week cooldown after rejection, similar roles not re-recommended; (6) a tailored greeting per role based on its JD, never one mass message. Platforms: BOSS Zhipin, Liepin, 51job, Zhaopin, Guopin, Lagou, Maimai, Nowcoder, and company career pages. Trigger phrases: help me screen jobs and apply / screen jobs for me / find me a job / apply for jobs for me / 帮我筛岗投递. Use when the user mentions job hunting, submitting a resume, changing jobs, application feedback, Chinese keywords 找工作 / 投简历, or any platform above."
 display_name: "投中啦"

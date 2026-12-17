@@ -84,7 +84,7 @@ The screening rules in `SKILL.md` and `references/` are written in Chinese. The 
 
 ## Changelog
 
-- **v1.3.4** — English edition: English display name (JobSniper), English description and README for international listings; the Chinese trigger phrase 帮我筛岗投递 and search keywords 找工作 / 投简历 are kept. Workflow rules in `SKILL.md` and `references/` unchanged from v1.3.3. Installed users: re-download or re-run install to update.
+- **v1.3.5** — English edition: English display name (JobSniper), English description and README for international listings; the Chinese trigger phrase 帮我筛岗投递 and search keywords 找工作 / 投简历 are kept. Workflow rules in `SKILL.md` and `references/` unchanged from v1.3.3. Installed users: re-download or re-run install to update.
 - **v1.3.3** — English name set to JobSniper (display_name_en); WorkBuddy display fields merged into the standard package. Content otherwise identical to v1.3.2.
 - **v1.3.2** — Social-recruitment only: removed the campus/internship mode added in v1.3.0 (triage question, campus rules file, campus/intern tracking states and cohort check deleted); description triggers no longer name campus/internship terms.
 - **v1.3.1** — Confusion fixes: the track-triage question is asked in exactly one place; tracking-page status dropdowns are filtered per row track; campus-only fields render only on campus rows; cohort eligibility is an executable graduation-window check.
